@@ -1,0 +1,88 @@
+@model OrderDetailsViewModel
+@{
+    ViewData["Title"] = $"Order {Model.OrderNumber}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Order @Model.OrderNumber</h1>
+    <partial name="_OrderStatusBadge" model="Model.Status" />
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card mb-4">
+            <div class="card-body">
+                <p class="mb-1"><strong>Customer:</strong> @Model.CustomerEmail</p>
+                <p class="mb-1"><strong>Placed:</strong> @Model.OrderDateUtc.ToString("d MMM yyyy, HH:mm") UTC</p>
+                <p class="mb-0"><strong>Payment:</strong> @Model.PaymentMethod, @Model.PaymentStatus</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h6 text-uppercase text-muted">Items</h2>
+                <table class="table mb-0">
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td class="text-center">× @item.Quantity</td>
+                                <td class="text-end fw-semibold">@item.LineTotal.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <div class="d-flex justify-content-end fw-bold fs-5 mt-2">Total: @Model.Total.ToString("C")</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="h6 text-uppercase text-muted">Ship to</h2>
+                <p class="mb-0">
+                    @Model.ShippingAddress.FullName<br />
+                    @Model.ShippingAddress.Line1<br />
+                    @if (!string.IsNullOrWhiteSpace(Model.ShippingAddress.Line2))
+                    {
+                        @Model.ShippingAddress.Line2<br />
+                    }
+                    @Model.ShippingAddress.City @Model.ShippingAddress.PostalCode<br />
+                    @Model.ShippingAddress.Country
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h6 text-uppercase text-muted">Update status</h2>
+
+                @if (Model.NextStatuses.Any())
+                {
+                    <form asp-controller="AdminOrders" asp-action="UpdateStatus" method="post">
+                        <input type="hidden" name="orderId" value="@Model.Id" />
+                        <select name="newStatus" class="form-select mb-3">
+                            @foreach (var next in Model.NextStatuses)
+                            {
+                                <option value="@next">@next</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-primary w-100">Update status</button>
+                    </form>
+                    <p class="small text-muted mt-2 mb-0">
+                        Marking an order as Delivered records the cash payment as received.
+                        Cancelling returns the items to stock.
+                    </p>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">This order is complete. No further changes are possible.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<a asp-controller="AdminOrders" asp-action="Index" class="btn btn-link mt-4">Back to orders</a>

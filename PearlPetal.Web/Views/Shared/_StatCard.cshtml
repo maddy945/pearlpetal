@@ -1,0 +1,12 @@
+@model StatCard
+
+<div class="card h-100 shadow-sm">
+    <div class="card-body">
+        <div class="text-muted small text-uppercase">@Model.Label</div>
+        <div class="fs-3 fw-bold">@Model.Value</div>
+        @if (!string.IsNullOrEmpty(Model.Note))
+        {
+            <div class="small text-muted">@Model.Note</div>
+        }
+    </div>
+</div>

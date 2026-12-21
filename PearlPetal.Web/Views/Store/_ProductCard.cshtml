@@ -1,0 +1,29 @@
+@model StoreProductCardViewModel
+
+<div class="card h-100 shadow-sm">
+    <a asp-action="Details" asp-route-id="@Model.Id">
+        <img src="@Model.ImageUrl" class="card-img-top object-fit-cover" height="200" alt="@Model.Name" />
+    </a>
+    <div class="card-body d-flex flex-column">
+        <p class="small text-muted mb-1">
+            @Model.CategoryName @(Model.PlatformName is not null ? "· " + Model.PlatformName : "")
+        </p>
+        <h3 class="h6">
+            <a asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none text-dark">@Model.Name</a>
+        </h3>
+        <p class="fw-bold fs-5 mt-auto mb-2">@Model.Price.ToString("C")</p>
+
+        @switch (Model.StockStatus)
+        {
+            case StockStatus.InStock:
+                <span class="badge bg-success align-self-start">In stock</span>
+                break;
+            case StockStatus.LowStock:
+                <span class="badge bg-warning text-dark align-self-start">Low stock</span>
+                break;
+            default:
+                <span class="badge bg-secondary align-self-start">Out of stock</span>
+                break;
+        }
+    </div>
+</div>

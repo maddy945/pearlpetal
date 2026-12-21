@@ -1,0 +1,140 @@
+@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Shop</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index" asp-route-categoryId="@Model.CategoryId">@Model.CategoryName</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="row g-5">
+    <div class="col-md-6">
+        <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.Name" />
+    </div>
+
+    <div class="col-md-6">
+        <h1 class="h2">@Model.Name</h1>
+        <p class="text-muted">
+            @Model.CategoryName @(Model.PlatformName is not null ? "· " + Model.PlatformName : "· Any platform")
+        </p>
+
+        @if (Model.AverageRating is { } rating)
+        {
+            <p class="mb-3">
+                <strong>@rating.ToString("0.0")</strong> / 5
+                <span class="text-muted">(@Model.ReviewCount review@(Model.ReviewCount == 1 ? "" : "s"))</span>
+            </p>
+        }
+
+        <p class="display-6 fw-bold mb-3">@Model.Price.ToString("C")</p>
+
+        @switch (Model.StockStatus)
+        {
+            case StockStatus.InStock:
+                <p class="text-success fw-semibold">In stock</p>
+                break;
+            case StockStatus.LowStock:
+                <p class="text-warning fw-semibold">Low stock: order soon</p>
+                break;
+            default:
+                <p class="text-danger fw-semibold">Out of stock</p>
+                break;
+        }
+
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login"
+               asp-route-returnUrl="@Url.Action("Details", "Store", new { id = Model.Id })">Log in to buy</a>
+        }
+        else if (Model.StockStatus == StockStatus.OutOfStock)
+        {
+            <button class="btn btn-secondary btn-lg" disabled>Out of stock</button>
+        }
+        else
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2 align-items-center">
+                <input type="hidden" name="ProductId" value="@Model.Id" />
+                <label class="visually-hidden" for="addQuantity">Quantity</label>
+                <input id="addQuantity" type="number" name="Quantity" min="1" max="99" value="1"
+                       class="form-control" style="width: 90px" />
+                <button type="submit" class="btn btn-primary btn-lg">Add to cart</button>
+            </form>
+        }
+
+        <h2 class="h5 mt-5">Description</h2>
+        <p>@Model.Description</p>
+    </div>
+</div>
+
+<section class="mt-5">
+    <h2 class="h5">Customer reviews</h2>
+    @if (!Model.Reviews.Any())
+    {
+        <p class="text-muted">No reviews yet.</p>
+    }
+    @foreach (var review in Model.Reviews)
+    {
+        <div class="border-bottom py-3">
+            <strong>@review.ReviewerName</strong>
+            <span class="text-warning">@(new string('★', review.Rating))</span>
+            <span class="text-muted small">@review.CreatedAtUtc.ToString("d MMM yyyy")</span>
+            @if (!string.IsNullOrWhiteSpace(review.Comment))
+            {
+                <p class="mb-0">@review.Comment</p>
+            }
+        </div>
+    }
+
+    <div class="mt-4">
+        @if (Model.Eligibility.CanReview)
+        {
+            <h3 class="h6">Write a review</h3>
+            <form asp-controller="Reviews" asp-action="Create" method="post" class="card card-body">
+                <input type="hidden" name="ProductId" value="@Model.Id" />
+
+                <div class="mb-3" style="max-width: 220px">
+                    <label class="form-label" for="reviewRating">Rating</label>
+                    <select id="reviewRating" name="Rating" class="form-select">
+                        @for (var stars = 5; stars >= 1; stars--)
+                        {
+                            <option value="@stars">@stars star@(stars == 1 ? "" : "s")</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="reviewComment">Comment (optional)</label>
+                    <textarea id="reviewComment" name="Comment" class="form-control" rows="3" maxlength="1000"></textarea>
+                </div>
+
+                <div><button type="submit" class="btn btn-primary">Submit review</button></div>
+                <p class="small text-muted mt-2 mb-0">Your review appears after the store has approved it.</p>
+            </form>
+        }
+        else if (Model.Eligibility.HasReviewed)
+        {
+            <p class="text-muted">Thanks, you have already reviewed this piece.</p>
+        }
+        else if (Model.Eligibility.IsSignedIn)
+        {
+            <p class="text-muted">You can review this piece after it has been delivered to you.</p>
+        }
+    </div>
+</section>
+
+@if (Model.RelatedProducts.Any())
+{
+    <section class="mt-5">
+        <h2 class="h5 mb-3">More in @Model.CategoryName</h2>
+        <div class="row row-cols-2 row-cols-md-4 g-4">
+            @foreach (var related in Model.RelatedProducts)
+            {
+                <div class="col"><partial name="_ProductCard" model="related" /></div>
+            }
+        </div>
+    </section>
+}

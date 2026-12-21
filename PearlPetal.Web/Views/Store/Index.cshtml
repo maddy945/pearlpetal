@@ -1,0 +1,115 @@
+@model PearlPetal.Web.ViewModels.StoreProductListViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <div class="content">
+        <div class="kicker">New Arrivals</div>
+        <h1>Elegant Pearls<br />Blooming Style</h1>
+        <p>Handcrafted pearl jewellery for every day and every celebration. Free shipping on orders over $100!</p>
+        <a href="#products" class="btn">Shop Now</a>
+        <a href="/Store?CategoryId=3" class="btn btn-outline">Browse Rings</a>
+    </div>
+    <div class="hero-img">
+        <img src="~/images/products/pearl-drop-earrings.svg"
+             alt="Pearl drop earrings" />
+    </div>
+</section>
+
+<!-- Trade-in Banner -->
+<section class="tradein">
+    <div>
+        <h3>Trade In & <span>Save Big</span></h3>
+        <p>Get credit towards new pearls when you trade in your old gold and silver.</p>
+    </div>
+    <a href="/TradeIn" class="btn">Trade Now</a>
+</section>
+
+<!-- Products Section -->
+<section class="section" id="products">
+    <div class="section-head">
+        <h2>Featured Products</h2>
+        <a href="/Store">View All →</a>
+    </div>
+
+    @if (Model?.Products != null && Model.Products.Any())
+    {
+        <div class="grid">
+            @foreach (var product in Model.Products)
+            {
+                <div class="card">
+                    <a href="/Store/Details/@product.Id" class="thumb">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" alt="@product.Name" />
+                        }
+                        else
+                        {
+                            <span class="emoji">🎮</span>
+                        }
+                    </a>
+
+                    <div class="body">
+                        <span class="platform">@product.CategoryName</span>
+                        <h3>@product.Name</h3>
+
+                        <div class="price-row">
+                            <span class="price">$@product.Price.ToString("0.00")</span>
+                        </div>
+
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <button type="submit" class="add-btn">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty">
+            <p>No products found. Check back soon!</p>
+        </div>
+    }
+</section>
+
+<!-- Category Tiles -->
+<section class="section">
+    <div class="section-head">
+        <h2>Shop by Category</h2>
+    </div>
+
+    <div class="tiles">
+        <a href="/Store?CategoryId=1" class="tile"
+           style="background: linear-gradient(135deg, #c97b84, #a85d66);">
+            <span>✨</span>
+            Earrings
+            <small>Pearl drops and studs</small>
+        </a>
+
+        <a href="/Store?CategoryId=2" class="tile"
+           style="background: linear-gradient(135deg, #c8a96a, #a8874d);">
+            <span>🌸</span>
+            Necklaces
+            <small>Pendants and chains</small>
+        </a>
+
+        <a href="/Store?CategoryId=3" class="tile"
+           style="background: linear-gradient(135deg, #d8a48f, #b07a66);">
+            <span>💍</span>
+            Rings
+            <small>Gold, rose gold, silver</small>
+        </a>
+
+        <a href="/Store?CategoryId=4" class="tile"
+           style="background: linear-gradient(135deg, #9a8fa8, #6f6382);">
+            <span>📿</span>
+            Bracelets
+            <small>Stretch and chain styles</small>
+        </a>
+    </div>
+</section>

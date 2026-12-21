@@ -1,0 +1,24 @@
+@model PlatformViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add platform" : "Edit platform";
+}
+
+<h1 class="h3 mb-4">@ViewData["Title"]</h1>
+
+<form asp-controller="Platforms" asp-action="Save" method="post" class="col-lg-6">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-controller="Platforms" asp-action="Index" class="btn btn-link">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

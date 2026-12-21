@@ -1,0 +1,168 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var isAdmin = Context.Request.Path.StartsWithSegments("/Admin", StringComparison.OrdinalIgnoreCase);
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PearlPetal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="@(isAdmin ? "admin-shell" : "")">
+@if (isAdmin)
+{
+    <aside class="admin-sidebar">
+        <a class="admin-brand" asp-controller="Dashboard" asp-action="Index">PEARL<span>PETAL</span><small>ADMIN PANEL</small></a>
+        <nav>
+            <a asp-controller="Dashboard" asp-action="Index">📊 Dashboard</a>
+            <a asp-controller="Products" asp-action="Index">🎮 Products</a>
+            <a asp-controller="Categories" asp-action="Index">🗂️ Categories</a>
+            <a asp-controller="Platforms" asp-action="Index">🖥️ Platforms</a>
+            <a asp-controller="AdminOrders" asp-action="Index">📦 Orders</a>
+            <a asp-controller="AdminReviews" asp-action="Index">⭐ Reviews</a>
+            <a asp-controller="Reports" asp-action="Sales">📈 Reports</a>
+        </nav>
+        <div class="admin-sidebar-foot">
+            <a asp-controller="Store" asp-action="Index">← View store</a>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="admin-logout">Log out</button>
+            </form>
+        </div>
+    </aside>
+}
+<div class="@(isAdmin ? "admin-main" : "")">
+@if (!isAdmin)
+{
+    <!-- Promo Bar -->
+    <div class="promo-bar">
+        ✨ Free shipping on orders over $100 | Trade in your old gold for credit!
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <a href="/" class="logo">
+                PEARL<span>PETAL</span>
+                <span class="tag">FINE PEARL JEWELLERY</span>
+            </a>
+
+            <form class="search-bar" asp-controller="Store" asp-action="Index" method="get">
+                <input type="text" name="Search" placeholder="Search pearls, rings, earrings..." />
+                <button type="submit">🔍</button>
+            </form>
+
+            <div class="header-actions">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Profile" asp-action="Index">
+                        👤
+                        <small>Account</small>
+                    </a>
+                    <a asp-controller="Orders" asp-action="Index">
+                        📦
+                        <small>Orders</small>
+                    </a>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                        <button type="submit" class="logout-btn">
+                            🚪
+                            <small>Log out</small>
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">
+                        👤
+                        <small>Sign In</small>
+                    </a>
+                }
+                <a asp-controller="Cart" asp-action="Index">
+                    🛒
+                    <small>Cart</small>
+                </a>
+            </div>
+        </div>
+
+        <!-- Category Navigation -->
+        <nav class="cat-nav">
+            <ul>
+                <li><a asp-controller="Store" asp-action="Index" class="@(currentController == "Store" && currentAction == "Index" && Context.Request.Query["CategoryId"].Count == 0 ? "active" : "")">All Products</a></li>
+                                <li><a asp-controller="Store" asp-action="Index" asp-route-CategoryId="1">Earrings</a></li>
+                <li><a asp-controller="Store" asp-action="Index" asp-route-CategoryId="2">Necklaces</a></li>
+                <li><a asp-controller="Store" asp-action="Index" asp-route-CategoryId="3">Rings</a></li>
+                <li><a asp-controller="Store" asp-action="Index" asp-route-CategoryId="4">Bracelets</a></li>
+                <li><a asp-controller="Store" asp-action="Index" asp-route-CategoryId="5">Gift Cards</a></li>
+            </ul>
+        </nav>
+    </header>
+}
+
+    <!-- Main Content -->
+    <main role="main">
+        @if (TempData["Success"] != null)
+        {
+            <div class="section" style="padding-bottom: 0;">
+                <div class="alert alert-success">@TempData["Success"]</div>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="section" style="padding-bottom: 0;">
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+@if (!isAdmin)
+{
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <div>
+                <h4>Shop</h4>
+                <a asp-controller="Store" asp-action="Index">All Products</a>
+                                <a asp-controller="Store" asp-action="Index" asp-route-CategoryId="1">Earrings</a>
+                <a asp-controller="Store" asp-action="Index" asp-route-CategoryId="2">Necklaces</a>
+                <a asp-controller="Store" asp-action="Index" asp-route-CategoryId="3">Rings</a>
+            </div>
+            <div>
+                <h4>Account</h4>
+                <a asp-controller="Account" asp-action="Login">Sign In</a>
+                <a asp-controller="Account" asp-action="Register">Register</a>
+                <a asp-controller="Orders" asp-action="Index">Order History</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div>
+                <h4>About</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Pearl Petal. All rights reserved. | Fine pearl jewellery
+        </div>
+    </footer>
+}
+</div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

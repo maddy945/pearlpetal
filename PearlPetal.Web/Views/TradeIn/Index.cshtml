@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Trade In";
+}
+
+<div class="profile-page">
+    <div class="profile-card">
+        <div class="profile-head">
+            <div class="avatar">🔁</div>
+            <div>
+                <h1>Trade In &amp; Save Big</h1>
+                <p>Turn your old gold and silver jewellery into store credit.</p>
+            </div>
+        </div>
+
+        <ol class="trade-steps">
+            <li><strong>Pick your items.</strong> Choose the gold or silver pieces you want to trade.</li>
+            <li><strong>Send them to us.</strong> Ship your items to the address we give you.</li>
+            <li><strong>Get credit.</strong> After we check your items, the credit is added to your account and can be used on any order.</li>
+        </ol>
+
+        <p class="trade-note">Credit amounts depend on the condition and demand of each item. Contact the store for the current trade-in list.</p>
+
+        <div class="profile-actions">
+            <a asp-controller="Store" asp-action="Index" class="auth-submit auto trade-link">Shop jewellery</a>
+        </div>
+    </div>
+</div>

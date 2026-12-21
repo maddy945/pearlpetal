@@ -1,0 +1,59 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My profile";
+}
+
+<div class="profile-page">
+    <div class="profile-card">
+        <div class="profile-head">
+            <div class="avatar">👤</div>
+            <div>
+                <h1>My profile</h1>
+                <p>@User.Identity?.Name</p>
+            </div>
+        </div>
+
+        <form asp-controller="Profile" asp-action="Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="auth-field">
+                <label>Email (login name)</label>
+                <input value="@User.Identity?.Name" disabled />
+                <span class="field-hint">Email cannot be changed here.</span>
+            </div>
+
+            <div class="profile-grid">
+                <div class="auth-field">
+                    <label asp-for="FirstName"></label>
+                    <input asp-for="FirstName" />
+                    <span asp-validation-for="FirstName" class="field-error"></span>
+                </div>
+                <div class="auth-field">
+                    <label asp-for="LastName"></label>
+                    <input asp-for="LastName" />
+                    <span asp-validation-for="LastName" class="field-error"></span>
+                </div>
+                <div class="auth-field">
+                    <label asp-for="PhoneNumber"></label>
+                    <input asp-for="PhoneNumber" type="tel" />
+                    <span asp-validation-for="PhoneNumber" class="field-error"></span>
+                </div>
+                <div class="auth-field">
+                    <label asp-for="DateOfBirth"></label>
+                    <input asp-for="DateOfBirth" type="date" />
+                    <span asp-validation-for="DateOfBirth" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button type="submit" class="auth-submit auto">Save changes</button>
+                <a asp-action="ChangePassword" class="profile-link">Change password</a>
+                <a asp-controller="Addresses" asp-action="Index" class="profile-link">Delivery addresses</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

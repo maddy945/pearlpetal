@@ -1,0 +1,37 @@
+@model List<OrderSummaryViewModel>
+@{
+    ViewData["Title"] = "My orders";
+}
+
+<h1 class="h3 mb-4">My orders</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">You have not placed any orders yet.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Order number</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@order.Id">@order.OrderNumber</a></td>
+                        <td>@order.OrderDateUtc.ToString("d MMM yyyy")</td>
+                        <td><partial name="_OrderStatusBadge" model="order.Status" /></td>
+                        <td class="text-end">@order.Total.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

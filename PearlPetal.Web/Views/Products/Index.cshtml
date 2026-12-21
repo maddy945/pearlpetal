@@ -1,0 +1,80 @@
+@model List<ProductListItemViewModel>
+@{
+    ViewData["Title"] = "Manage products";
+    var search = ViewData["Search"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Products</h1>
+    <a asp-controller="Products" asp-action="Create" class="btn btn-primary">Add product</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="search" name="search" value="@search" class="form-control" placeholder="Search by name" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Platform</th>
+                <th class="text-end">Price</th>
+                <th class="text-end">Stock</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td><img src="@p.ImageUrl" alt="" width="48" height="48" class="rounded object-fit-cover" /></td>
+                    <td>@p.Name</td>
+                    <td>@p.CategoryName</td>
+                    <td>@(p.PlatformName ?? "Any")</td>
+                    <td class="text-end">@p.Price.ToString("C")</td>
+                    <td class="text-end">@p.StockQuantity</td>
+                    <td>
+                        @if (!p.IsActive)
+                        {
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                        else if (p.StockQuantity == 0)
+                        {
+                            <span class="badge bg-warning text-dark">Out of stock</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a asp-controller="Products" asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <form asp-controller="Products" asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline"
+                              data-confirm="@(p.HasOrders ? "This product has orders, so it will be deactivated instead of deleted. Continue?" : "Delete this product permanently?")">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">@(p.HasOrders ? "Deactivate" : "Delete")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('form[data-confirm]').forEach(form => {
+            form.addEventListener('submit', e => {
+                if (!confirm(form.dataset.confirm)) e.preventDefault();
+            });
+        });
+    </script>
+}

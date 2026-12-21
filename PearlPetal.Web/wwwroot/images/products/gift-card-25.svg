@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f3d9d6"/>
+  <rect x="70" y="80" width="260" height="140" rx="14" fill="#c97b84"/>
+  <text x="200" y="150" font-family="Georgia, serif" font-size="44" fill="#ffffff" text-anchor="middle">$25</text>
+  <text x="200" y="195" font-family="Georgia, serif" font-size="16" fill="#ffffff" text-anchor="middle">Pearl Petal Gift Card</text>
+</svg>
