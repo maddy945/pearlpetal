@@ -390,12 +390,6 @@ namespace PearlPetal.Web.Migrations
                             Id = 4,
                             Description = "Stretch and chain bracelets.",
                             Name = "Bracelets"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Description = "Pearl Petal gift cards for any purchase.",
-                            Name = "Gift Cards"
                         });
                 });
 
@@ -650,7 +644,7 @@ namespace PearlPetal.Web.Migrations
                             CategoryId = 1,
                             CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Freshwater pearls on 14k gold-filled hooks.",
-                            ImageUrl = "/images/products/pearl-drop-earrings.svg",
+                            ImageUrl = "/images/products/pearl-drop-earrings.jpg",
                             IsActive = true,
                             Name = "Pearl Drop Earrings",
                             PlatformId = 1,
@@ -663,7 +657,7 @@ namespace PearlPetal.Web.Migrations
                             CategoryId = 2,
                             CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A delicate chain with a single petal-shaped pearl.",
-                            ImageUrl = "/images/products/petal-pearl-necklace.svg",
+                            ImageUrl = "/images/products/petal-pearl-necklace.jpg",
                             IsActive = true,
                             Name = "Petal Pearl Necklace",
                             PlatformId = 1,
@@ -676,7 +670,7 @@ namespace PearlPetal.Web.Migrations
                             CategoryId = 3,
                             CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Rose gold band with a blush pearl centre.",
-                            ImageUrl = "/images/products/rose-gold-ring.svg",
+                            ImageUrl = "/images/products/rose-gold-ring.jpg",
                             IsActive = true,
                             Name = "Rose Gold Ring",
                             PlatformId = 2,
@@ -689,7 +683,7 @@ namespace PearlPetal.Web.Migrations
                             CategoryId = 4,
                             CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Stretch bracelet of hand-matched pearls.",
-                            ImageUrl = "/images/products/pearl-bracelet.svg",
+                            ImageUrl = "/images/products/pearl-bracelet.jpg",
                             IsActive = true,
                             Name = "Pearl Bracelet",
                             PlatformId = 3,
@@ -702,7 +696,7 @@ namespace PearlPetal.Web.Migrations
                             CategoryId = 2,
                             CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Floral pendant with a small pearl accent.",
-                            ImageUrl = "/images/products/blossom-pendant.svg",
+                            ImageUrl = "/images/products/blossom-pendant.jpg",
                             IsActive = true,
                             Name = "Blossom Pendant",
                             PlatformId = 2,
@@ -715,7 +709,7 @@ namespace PearlPetal.Web.Migrations
                             CategoryId = 1,
                             CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Three pairs of studs in graduated sizes.",
-                            ImageUrl = "/images/products/pearl-stud-set.svg",
+                            ImageUrl = "/images/products/pearl-stud-set.jpg",
                             IsActive = true,
                             Name = "Pearl Stud Set",
                             PlatformId = 3,
@@ -725,26 +719,28 @@ namespace PearlPetal.Web.Migrations
                         new
                         {
                             Id = 7,
-                            CategoryId = 5,
+                            CategoryId = 2,
                             CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Digital gift card delivered by email.",
-                            ImageUrl = "/images/products/gift-card-25.svg",
+                            Description = "A classic choker of freshwater pearls on a gold clasp.",
+                            ImageUrl = "/images/products/pearl-choker.jpg",
                             IsActive = true,
-                            Name = "Pearl Petal Gift Card $25",
-                            Price = 25m,
-                            StockQuantity = 100
+                            Name = "Freshwater Pearl Choker",
+                            PlatformId = 1,
+                            Price = 110m,
+                            StockQuantity = 15
                         },
                         new
                         {
                             Id = 8,
-                            CategoryId = 5,
+                            CategoryId = 3,
                             CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Digital gift card delivered by email.",
-                            ImageUrl = "/images/products/gift-card-50.svg",
+                            Description = "A statement ring with a large pearl set in sterling silver.",
+                            ImageUrl = "/images/products/pearl-cocktail-ring.jpg",
                             IsActive = true,
-                            Name = "Pearl Petal Gift Card $50",
-                            Price = 50m,
-                            StockQuantity = 100
+                            Name = "Pearl Cocktail Ring",
+                            PlatformId = 3,
+                            Price = 135m,
+                            StockQuantity = 10
                         });
                 });
 
